@@ -1,0 +1,200 @@
+==============================================================
+  DEEPFAKE DETECTOR - BEGINNER STARTUP GUIDE
+==============================================================
+
+This guide will walk you through everything you need to do
+to get the Deepfake Detector running on your computer,
+starting from downloading the project files.
+
+--------------------------------------------------------------
+WHAT THIS SYSTEM DOES
+--------------------------------------------------------------
+This app lets you upload an image and uses AI to determine
+whether it is a real photo or a deepfake (AI-generated fake).
+It has two parts that need to run at the same time:
+
+  - Backend  : A Python server that runs the AI model
+  - Frontend : A web page (Next.js) that you open in your browser
+
+--------------------------------------------------------------
+STEP 1 - DOWNLOAD AND EXTRACT THE PROJECT
+--------------------------------------------------------------
+
+1. Download the project ZIP file (e.g. deepfake-system.zip).
+
+2. Right-click the ZIP file and choose "Extract All..."
+   (or use a tool like 7-Zip or WinRAR).
+
+3. Choose a folder to extract to, for example:
+      C:\Users\YourName\Projects\
+
+4. After extracting you should have a folder like:
+      C:\Users\YourName\Projects\deepfake-system\
+
+   Inside it you will see folders like:
+      backend\
+      frontend\
+      deepfake_and_real_images\
+      best_model.pth          <-- the trained AI model file
+      deepfake_detection.ipynb
+
+--------------------------------------------------------------
+STEP 2 - INSTALL REQUIRED SOFTWARE
+--------------------------------------------------------------
+
+You need to install three programs if you don't have them.
+Open each link in your browser and follow the installer:
+
+A) Python 3.10 or newer
+   - Go to: https://www.python.org/downloads/
+   - Download the Windows installer and run it
+   - IMPORTANT: On the first screen, tick the box that says
+     "Add Python to PATH" before clicking Install
+
+B) Node.js (version 18 or newer)
+   - Go to: https://nodejs.org/
+   - Download the LTS version and run the installer
+
+To check they installed correctly, open a terminal
+(press Windows key, type "cmd", hit Enter) and type:
+
+      python --version
+      node --version
+      npm --version
+
+Each command should print a version number (e.g. Python 3.11.4).
+
+--------------------------------------------------------------
+STEP 3 - SET UP AND RUN THE BACKEND (Python)
+--------------------------------------------------------------
+Open vscode and open the backend folder. then open the terminal in vscode.
+
+Navigate into the backend folder by typing:
+
+      cd backend
+
+Now run these commands ONE AT A TIME, waiting for each
+to finish before typing the next:
+
+1. Create a virtual environment (a clean Python workspace):
+
+      python -m venv venv
+
+2. Activate the virtual environment:
+
+      venv\Scripts\activate
+
+   You should see (venv) appear at the start of the line.
+
+3. Install all required Python packages:
+
+      pip install -r requirements.txt
+
+   This may take several minutes as it downloads PyTorch
+   and other libraries. Wait until it finishes.
+
+4. Start the backend server:
+
+      uvicorn main:app --reload
+
+   You should see output like:
+      INFO: Uvicorn running on http://127.0.0.1:8000
+
+   LEAVE THIS TERMINAL WINDOW OPEN. The backend is now running.
+
+--------------------------------------------------------------
+STEP 6 - SET UP AND RUN THE FRONTEND (Next.js)
+--------------------------------------------------------------
+
+Open a SECOND terminal window (don't close the first one).
+
+Navigate into the frontend folder:
+
+      cd frontend
+
+Run these commands ONE AT A TIME:
+
+1. Install JavaScript dependencies:
+
+      npm install
+
+   This may take a minute or two.
+
+2. Start the frontend development server:
+
+      npm run dev
+
+   You should see output like:
+      - Local: http://localhost:3000
+
+   LEAVE THIS TERMINAL WINDOW OPEN TOO.
+
+--------------------------------------------------------------
+STEP 7 - OPEN THE APP IN YOUR BROWSER
+--------------------------------------------------------------
+
+1. Open any web browser (Chrome, Firefox, Edge, etc.)
+
+2. In the address bar, type:
+
+      http://localhost:3000
+
+3. You should see the Deepfake Detector web page!
+
+4. Click the upload area, choose an image (JPG, PNG, or WebP),
+   then click "Run Detection" to analyse it.
+
+--------------------------------------------------------------
+STOPPING THE APP
+--------------------------------------------------------------
+
+When you are done using the app:
+
+- Go to each terminal window and press Ctrl + C to stop the server.
+
+--------------------------------------------------------------
+STARTING THE APP AGAIN NEXT TIME
+--------------------------------------------------------------
+
+You don't need to reinstall everything. Next time just:
+
+1. Open terminal, go to backend folder, activate venv,
+   then start the server:
+
+      cd C:\Users\YourName\Projects\deepfake-system\backend
+      venv\Scripts\activate
+      uvicorn main:app --reload
+
+2. Open a second terminal, go to frontend folder, start it:
+
+      cd C:\Users\YourName\Projects\deepfake-system\frontend
+      npm run dev
+
+3. Open http://localhost:3000 in your browser.
+
+--------------------------------------------------------------
+COMMON PROBLEMS
+--------------------------------------------------------------
+
+Problem : "python is not recognized as a command"
+Fix     : Reinstall Python and make sure to tick
+          "Add Python to PATH" during installation.
+
+Problem : "npm is not recognized as a command"
+Fix     : Reinstall Node.js from https://nodejs.org/
+
+Problem : Backend shows an error about SUPABASE_URL
+Fix     : Double-check your .env file in backend\
+          and make sure it has the correct URL and key.
+
+Problem : "best_model.pth not found" error
+Fix     : Make sure the file best_model.pth is in the
+          root deepfake-system\ folder (not inside backend\).
+
+Problem : The webpage shows no history / connection refused
+Fix     : Make sure the backend terminal is still running.
+          Check it shows "Uvicorn running on http://127.0.0.1:8000"
+
+==============================================================
+  END OF GUIDE
+==============================================================
